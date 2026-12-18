@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { services, industries, caseStudies, insights, stats } from "@/lib/data";
@@ -19,6 +19,22 @@ const staggerContainer: any = {
 
 export default function HomePage() {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, [updateScrollButtons]);
+
   const scroll = (dir: "left" | "right") => {
     if (carouselRef.current) {
       const scrollAmount = window.innerWidth < 768 ? 320 : 420;
@@ -38,15 +54,8 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             {/* Copy */}
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-6 xl:col-span-5">
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 rounded-full bg-white border border-black/5 px-3 py-1.5 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-                <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#0C3226]/70">Award-Winning Boutique • GCC</span>
-              </motion.div>
-
-              <motion.h1 variants={fadeUp} className="mt-6 font-serif text-[42px] sm:text-[52px] lg:text-[64px] xl:text-[72px] font-bold leading-[0.9] tracking-[-0.03em] text-[#0C3226]">
-                Comprehensive<br />
-                <span className="font-light italic font-serif text-[#1B4D3E]">Solutions</span><br />
-                For Every <span className="relative inline-block">Stage<span className="absolute -bottom-2 left-0 right-0 h-[8px] bg-[#C8A96A]/30 -rotate-1" /></span>.
+              <motion.h1 variants={fadeUp} className="font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight text-[#0C3226]">
+                About <span className="italic font-light text-[#1B4D3E]">Asjorax Consulting</span>
               </motion.h1>
 
               <motion.p variants={fadeUp} className="mt-6 text-[17px] leading-7 text-[#0C3226]/65 max-w-[520px] text-balance">
@@ -54,11 +63,8 @@ export default function HomePage() {
               </motion.p>
 
               <motion.div variants={fadeUp} className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-[#0C3226] text-white px-7 py-4 rounded-full font-bold text-sm tracking-[0.06em] uppercase hover:bg-[#143D30] transition luxury-shadow">
-                  Talk to an Advisor ↗
-                </Link>
-                <Link href="/services" className="inline-flex items-center justify-center gap-2 bg-white border border-black/10 px-7 py-4 rounded-full font-bold text-sm tracking-[0.06em] uppercase hover:bg-black/5 transition">
-                  Our Services
+                <Link href="/services" className="inline-flex items-center justify-center gap-2 bg-[#0C3226] text-white px-9 py-5 rounded-full font-bold text-base tracking-[0.06em] uppercase hover:bg-[#143D30] transition luxury-shadow">
+                  Our Services ↗
                 </Link>
               </motion.div>
             </motion.div>
@@ -90,27 +96,32 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-12 lg:py-24">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <motion.div variants={fadeUp} className="lg:col-span-5">
-            <div className="text-xl lg:text-2xl tracking-[0.14em] uppercase font-bold text-[#0C3226]/80">About Opal</div>
-            <p className="mt-5 text-[16px] leading-7 text-[#0C3226]/70">
-              Opal Management & Consulting was founded on a simple belief: that every business — from ambitious SMBs to established corporates — deserves access to world-class consulting expertise.
+            <p className="text-[16px] leading-7 text-[#0C3226]/70">
+              Asjorax Consulting (OPC) Private Limited was founded on a simple belief: that every business — from ambitious SMBs to established corporates — deserves access to world-class consulting expertise.
             </p>
+            <p className="mt-4 text-[15px] leading-7 text-[#0C3226]/65">
+              We combine strategic rigour with hands-on execution across HR, talent, leadership, and operations — helping organisations build resilient teams, sharpen performance, and scale with confidence.
+            </p>
+            <ul className="mt-5 space-y-2.5 text-sm text-[#0C3226]/80">
+              <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Partner-led engagements from day one</li>
+              <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Practical solutions tailored to your business stage</li>
+              <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Measurable outcomes across 13 specialised practices</li>
+            </ul>
 
             <Link href="/about" className="mt-8 inline-flex items-center gap-2 bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm">Our Story ↗</Link>
           </motion.div>
 
           <motion.div variants={fadeUp} className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
-            <div className="space-y-6">
-              <div className="rounded-[24px] overflow-hidden luxury-shadow bg-white hover:-translate-y-2 transition duration-500">
-                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&auto=format&fit=crop&q=60" alt="Team" className="w-full h-[280px] object-cover" />
-                <div className="p-5">
-                  <div className="text-sm font-bold text-[#0C3226]">Senior-led delivery</div>
-                  <div className="text-sm leading-5 text-[#0C3226]/60 mt-1">Every engagement is led by a senior consultant. You get our best thinking from day one.</div>
-                </div>
+            <div className="rounded-[24px] overflow-hidden luxury-shadow bg-white flex flex-col hover:-translate-y-2 transition duration-500">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&auto=format&fit=crop&q=60" alt="Team" className="w-full h-[220px] object-cover" />
+              <div className="p-6 flex-1">
+                <div className="text-sm font-bold text-[#0C3226]">Senior-led delivery</div>
+                <div className="text-sm leading-5 text-[#0C3226]/60 mt-1">Every engagement is led by a senior consultant. You get our best thinking from day one.</div>
               </div>
             </div>
             <div className="rounded-[24px] overflow-hidden luxury-shadow bg-[#0C3226] text-white flex flex-col hover:-translate-y-2 transition duration-500">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=60" alt="Office" className="w-full h-[360px] object-cover opacity-80 mix-blend-overlay" />
-              <div className="p-5 flex-1 relative z-10">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=60" alt="Office" className="w-full h-[220px] object-cover opacity-80 mix-blend-overlay" />
+              <div className="p-6 flex-1 relative z-10">
                 <div className="text-[11px] tracking-[0.14em] uppercase font-bold text-white/50">Mission</div>
                 <div className="mt-2 font-serif text-lg leading-tight text-white">To empower organisations to achieve sustainable growth by delivering strategic, people-centred consulting solutions that create lasting impact.</div>
               </div>
@@ -127,16 +138,26 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <motion.div variants={fadeUp}>
-                <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-white/50">Our Services</div>
-                <h2 className="mt-3 font-serif text-[36px] lg:text-[52px] leading-[0.9]">Comprehensive<br />Solutions.</h2>
+                <div className="text-2xl lg:text-3xl tracking-[0.14em] uppercase font-bold text-white/90">Our Services</div>
               </motion.div>
               <motion.div variants={fadeUp} className="lg:text-right flex flex-col lg:items-end">
-                <p className="text-white/70 max-w-[420px] text-sm leading-6">We bring deep expertise across 13 specializations — tailored to the unique needs of corporates and growing SMBs.</p>
-                <div className="mt-6 flex items-center gap-4">
+                <div className="flex items-center gap-4">
                   <div className="text-xs font-bold tracking-[0.1em] uppercase text-white/40 hidden lg:block">Explore services</div>
                   <div className="flex gap-2 hidden lg:flex mr-2">
-                    <button onClick={() => scroll("left")} className="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:bg-white/10 transition">←</button>
-                    <button onClick={() => scroll("right")} className="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:bg-white/10 transition">→</button>
+                    <button
+                      onClick={() => scroll("left")}
+                      disabled={!canScrollLeft}
+                      className="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:bg-white/10 transition disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                    >
+                      ←
+                    </button>
+                    <button
+                      onClick={() => scroll("right")}
+                      disabled={!canScrollRight}
+                      className="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:bg-white/10 transition disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                    >
+                      →
+                    </button>
                   </div>
                   <Link href="/services" className="inline-flex items-center gap-2 bg-white text-[#0C3226] px-6 py-2.5 rounded-full font-bold text-sm hover:bg-gray-100 transition shadow-lg">View all ↗</Link>
                 </div>
@@ -145,7 +166,7 @@ export default function HomePage() {
           </div>
 
           {/* Carousel Container */}
-          <motion.div ref={carouselRef} initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="mt-12 flex overflow-x-auto snap-x snap-mandatory no-scrollbar pl-5 lg:pl-8 xl:pl-12 pr-5 lg:pr-8 xl:pr-12 gap-5 pb-10">
+          <motion.div ref={carouselRef} onScroll={updateScrollButtons} initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="mt-12 mx-auto max-w-[1440px] flex overflow-x-auto snap-x snap-mandatory no-scrollbar px-6 lg:px-10 xl:px-14 gap-7 pb-10">
             {services.map((s, i) => (
               <Link key={s.slug} href={`/services/${s.slug}`} className="group relative shrink-0 snap-start w-[300px] sm:w-[340px] lg:w-[400px] h-[460px] rounded-[32px] overflow-hidden flex flex-col justify-end luxury-shadow border border-white/10 hover:border-white/30 transition duration-500">
                 {/* Background Image */}
@@ -185,9 +206,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid lg:grid-cols-12 gap-10 items-start">
             <motion.div variants={fadeUp} className="lg:col-span-5">
-              <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Why Opal</div>
               <h2 className="mt-3 font-serif text-[36px] lg:text-[44px] leading-none text-[#0C3226]">Why Clients<br />Choose Us.</h2>
-              <p className="mt-4 text-sm leading-6 text-[#0C3226]/60">We invest in understanding your business deeply. Many of our clients have partnered with us for years, returning for new challenges as they grow.</p>
+              <p className="mt-4 text-sm leading-6 text-[#0C3226]/65">We invest in understanding your business deeply. Many of our clients have partnered with us for years, returning for new challenges as they grow.</p>
+              <p className="mt-3 text-sm leading-6 text-[#0C3226]/65">Unlike traditional consultancies that hand off execution to junior teams, our senior partners stay involved from strategy through implementation — ensuring measurable, lasting impact.</p>
+              <ul className="mt-5 space-y-2.5 text-sm text-[#0C3226]/80">
+                <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Tailored strategies built around your exact goals</li>
+                <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Transparent, milestone-driven delivery</li>
+                <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Proven results across corporates and growing SMBs</li>
+              </ul>
             </motion.div>
             <motion.div variants={fadeUp} className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
               {[

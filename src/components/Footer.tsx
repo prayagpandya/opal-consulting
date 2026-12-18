@@ -12,7 +12,7 @@ export default function Footer() {
         {/* Newsletter */}
         <div className="py-10 lg:py-14 grid lg:grid-cols-12 gap-8 items-center border-b border-white/10">
           <div className="lg:col-span-5">
-            <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-white/50">The Opal Letter</div>
+            <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-white/50">The Asjorax Letter</div>
             <h3 className="mt-2 font-serif text-[28px] lg:text-[32px] leading-none">Board-level insight,<br />monthly.</h3>
           </div>
           <div className="lg:col-span-7 flex flex-col sm:flex-row gap-3">
@@ -25,8 +25,8 @@ export default function Footer() {
         {/* Main grid */}
         <div className="py-12 lg:py-16 grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           <div className="col-span-2 lg:col-span-4">
-            <div className="flex items-center h-12 lg:h-16">
-              <img src="/logos/logo-secondary.png" alt="Opal Management & Consulting" className="h-full w-auto object-contain" />
+            <div className="inline-flex items-center h-14 lg:h-16 bg-white/95 rounded-xl px-3 py-1.5">
+              <img src="/logos/logo-secondary.png" alt="Asjorax Consulting" className="h-full w-auto object-contain mix-blend-multiply" />
             </div>
             <p className="mt-5 text-sm leading-6 text-white/70 max-w-sm">Boutique craft. Enterprise rigor. We partner with ambitious leaders to design strategy, build capability, and deliver sustainable growth across the GCC and beyond.</p>
             <div className="mt-6 flex gap-3">
@@ -34,8 +34,10 @@ export default function Footer() {
                 <a key={s} href="#" className="w-9 h-9 rounded-full bg-white/10 grid place-items-center text-xs font-bold hover:bg-white hover:text-[#08231A] transition">{s}</a>
               ))}
             </div>
-            <div className="mt-8 text-xs leading-5 text-white/50">
-              Dubai • DIFC Gate Village 10<br />Riyadh • King Abdullah Financial District<br />Doha • West Bay • Muscat • Qurum
+            <div className="mt-8 text-xs leading-5 text-white/60 space-y-1">
+              <div className="font-semibold text-white/80">Our Office — Asjorax Consulting (OPC) Private Limited</div>
+              <div>Swaraj Puri Road, Near Fire Station, Gaya, Bihar – 823001, India.</div>
+              <div className="text-emerald-300/90 font-medium pt-1">Service Coverage: Serving Businesses Across India (PAN India).</div>
             </div>
           </div>
 
@@ -72,8 +74,8 @@ export default function Footer() {
               <p className="text-sm leading-5 text-white/60 mt-1">30-minute discovery with a Partner. No pitch, just clarity.</p>
               <Link href="/contact" className="mt-4 inline-flex w-full justify-center bg-white text-[#08231A] py-3 rounded-full font-bold text-sm">Start conversation ↗</Link>
               <div className="mt-4 text-xs text-white/50 space-y-1">
-                <div>hello@opalconsulting.ae</div>
-                <div>+971 4 401 2345</div>
+                <div>asjad.alam@asjorax.com</div>
+                <div>+91 8750112578</div>
               </div>
             </div>
             <div className="mt-6 flex flex-wrap gap-2 text-[11px]">
@@ -84,7 +86,7 @@ export default function Footer() {
         </div>
 
         <div className="py-6 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <div>© {new Date().getFullYear()} Opal Management & Consulting. All rights reserved. Strategic Solutions. Sustainable Growth.</div>
+          <div>© {new Date().getFullYear()} Asjorax Consulting (OPC) Private Limited. All rights reserved. Strategic Solutions. Sustainable Growth.</div>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms & Conditions</Link>

@@ -7,12 +7,11 @@ export default function CaseStudiesPage() {
   return (
     <div className="bg-[#FDFCF8]">
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pt-10 lg:pt-16 pb-8">
-        <div className="inline-flex px-3 py-1.5 rounded-full bg-[#0C3226] text-white text-[11px] font-bold tracking-[0.14em] uppercase">Proof, Not Promises • 6 Stories</div>
-        <h1 className="mt-4 font-serif text-[42px] lg:text-[64px] leading-[0.9] text-[#0C3226]">Impact you can<br /><span className="italic font-light text-[#1B4D3E]">feel</span> on the P&L.</h1>
+        <h1 className="font-serif text-[42px] lg:text-[64px] leading-[0.9] text-[#0C3226]">Impact you can<br /><span className="italic font-light text-[#1B4D3E]">feel</span> on the P&L.</h1>
         <p className="mt-4 max-w-[640px] text-[16px] leading-7 text-[#0C3226]/60">Challenge → Strategy → Execution → Results. Every story is partner-led, measurable, and sustained.</p>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pb-14 lg:pb-20 space-y-6">
+      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pb-14 lg:pb-20 space-y-10 lg:space-y-14">
         {caseStudies.map((c, i)=>(
           <div key={c.slug} className={`rounded-[32px] overflow-hidden bg-white border border-black/5 luxury-shadow grid lg:grid-cols-12 ${i%2===1?"lg:[&>div:first-child]:order-2":""}`}>
             <div className="lg:col-span-5 relative h-[320px] lg:h-auto">

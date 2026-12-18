@@ -23,10 +23,10 @@ export default function WellbeingPage() {
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, black 1px, transparent 0)", backgroundSize: "32px 32px" }} />
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-6">
-            <motion.div variants={fadeUp} className="inline-flex px-5 py-2.5 rounded-full bg-white border border-black/5 text-sm lg:text-base font-bold tracking-[0.14em] uppercase text-[#0C3226]/70 shadow-sm">Employee Well-Being</motion.div>
-            <motion.p variants={fadeUp} className="mt-4 text-[#0C3226]/70 max-w-[560px] text-[17px] leading-7">At Opal Management & Consulting, we recognize that our employees are the foundation of our success. We believe that a motivated, healthy, and engaged workforce drives innovation, strengthens client relationships, and delivers sustainable business excellence.</motion.p>
+            <motion.h1 variants={fadeUp} className="font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight text-[#0C3226]">Employee <span className="italic font-light text-[#1B4D3E]">Well-Being</span></motion.h1>
+            <motion.p variants={fadeUp} className="mt-4 text-[#0C3226]/70 max-w-[560px] text-[17px] leading-7">At Asjorax Consulting (OPC) Private Limited, we recognize that our employees are the foundation of our success. We believe that a motivated, healthy, and engaged workforce drives innovation, strengthens client relationships, and delivers sustainable business excellence.</motion.p>
             <motion.div variants={fadeUp} className="mt-6 flex gap-3">
-              <Link href="/careers" className="inline-flex bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-[#143D30] transition shadow-md hover:shadow-lg">Join Opal ↗</Link>
+              <Link href="/careers" className="inline-flex bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-[#143D30] transition shadow-md hover:shadow-lg">Join Asjorax Consulting ↗</Link>
             </motion.div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="lg:col-span-6 relative">

@@ -25,9 +25,16 @@ export default function AboutPage() {
         <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-7 text-white">
-            <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-white/50">About Opal</motion.div>
-            <motion.h1 variants={fadeUp} className="mt-4 font-serif text-[42px] lg:text-[64px] leading-[0.85]">Built on<br /><span className="italic font-light text-white/80">Expertise.</span><br />Driven by Results.</motion.h1>
-            <motion.p variants={fadeUp} className="mt-6 text-white/70 max-w-[560px] text-[17px] leading-7">Opal Management & Consulting was founded on a simple belief: that every business — from ambitious SMBs to established corporates — deserves access to world-class consulting expertise.</motion.p>
+            <motion.div variants={fadeUp} className="text-2xl lg:text-3xl tracking-[0.14em] uppercase font-bold text-white/90">About Asjorax Consulting</motion.div>
+            <motion.p variants={fadeUp} className="mt-6 text-white/75 max-w-[580px] text-[17px] leading-7">Asjorax Consulting (OPC) Private Limited was founded on a simple belief: that every business — from ambitious SMBs to established corporates — deserves access to world-class consulting expertise.</motion.p>
+            <motion.p variants={fadeUp} className="mt-4 text-white/70 max-w-[580px] text-[16px] leading-7">Across HR, talent acquisition, leadership development, strategy, and operational transformation, we partner directly with founders, CEOs, and boards to turn complex challenges into measurable, sustainable growth.</motion.p>
+            <motion.div variants={fadeUp} className="mt-7 flex flex-wrap gap-3">
+              {["Partner-Led Delivery", "13 Specialized Practices", "Global Reach"].map((tag) => (
+                <span key={tag} className="px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-[0.08em] uppercase text-white/90">
+                  {tag}
+                </span>
+              ))}
+            </motion.div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="lg:col-span-5">
             <div className="rounded-[28px] overflow-hidden luxury-shadow-dark bg-white hover:scale-[1.02] transition duration-500">
@@ -45,8 +52,8 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="sticky top-32">
-            <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Our Story</motion.div>
-            <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">Opal was born from a recognition that too many businesses were navigating complex challenges without the right strategic support. Our founders set out to build a firm that combines the rigour of a large consultancy with the agility and personal attention of a boutique practice.</motion.p>
+            <motion.div variants={fadeUp} className="text-xl lg:text-2xl tracking-[0.14em] uppercase font-bold text-[#0C3226]">Our Story</motion.div>
+            <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">Asjorax Consulting was born from a recognition that too many businesses were navigating complex challenges without the right strategic support. Our founders set out to build a firm that combines the rigour of a large consultancy with the agility and personal attention of a boutique practice.</motion.p>
             <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">Every engagement is shaped by a commitment to understanding your unique context and delivering solutions that actually work in practice — not just on paper.</motion.p>
           </motion.div>
         </div>
@@ -95,25 +102,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="bg-[#0C3226] text-white overflow-hidden relative">
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-12 lg:py-16 grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map(s=>(
-            <motion.div variants={fadeUp} key={s.k} className="text-center group">
-              <div className="font-serif text-[36px] font-bold group-hover:scale-110 transition duration-300 inline-block">{s.k}</div>
-              <div className="text-sm font-bold mt-2">{s.label}</div>
-              <div className="text-xs text-white/60 mt-1">{s.sub}</div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center">
-          <Link href="/contact" className="inline-flex items-center gap-2 bg-[#0C3226] text-white px-8 py-4 rounded-full font-bold text-sm tracking-[0.06em] uppercase hover:bg-[#143D30] transition shadow-lg hover:shadow-xl">Start a conversation ↗</Link>
-        </motion.div>
-      </section>
     </div>
   );
 }

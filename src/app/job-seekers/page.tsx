@@ -62,7 +62,7 @@ export default function JobSeekersPage() {
 
         <form id="register" action="/thank-you" className="mt-8 rounded-[24px] bg-[#0C3226] text-white p-8 lg:p-10 grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5">
-            <h3 className="font-serif text-[28px] leading-none">Register with<br />Opal Talent</h3>
+            <h3 className="font-serif text-[28px] leading-none">Register with<br />Asjorax Consulting Talent</h3>
             <p className="text-white/70 text-sm mt-2">Upload your CV. Tell us what great looks like. We’ll match you with intent.</p>
             <div className="mt-4 flex gap-2 text-xs">
               <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/20">Confidential</span>

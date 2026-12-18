@@ -12,19 +12,24 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C3226] via-[#0C3226]/90 to-[#0C3226]/40" />
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6">
-            <div className="inline-flex px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold tracking-[0.14em] uppercase">Contact • Book Consultation</div>
-            <h1 className="mt-4 font-serif text-[42px] lg:text-[56px] leading-[0.9]">Let’s talk<br /><span className="italic font-light text-white/80">about your</span><br />next chapter.</h1>
+            <h1 className="font-serif text-[42px] lg:text-[56px] leading-[0.9]">Let’s talk<br /><span className="italic font-light text-white/80">about your</span><br />next chapter.</h1>
             <p className="mt-4 text-white/70 max-w-[520px] text-[16px] leading-7">A 30-minute discovery with a Partner. No pitch. Bring your thorniest problem — leave with clarity and next steps. Avg. response 3 hours.</p>
             <div className="mt-8 grid sm:grid-cols-2 gap-4 max-w-[520px]">
               <div className="rounded-2xl bg-white/10 backdrop-blur border border-white/10 p-5">
                 <div className="text-xs tracking-[0.14em] uppercase font-bold text-white/60">Email</div>
-                <div className="font-bold mt-1">hello@opalconsulting.ae</div>
+                <div className="font-bold mt-1">asjad.alam@asjorax.com</div>
                 <div className="text-xs text-white/60">We read every email.</div>
               </div>
               <div className="rounded-2xl bg-white/10 backdrop-blur border border-white/10 p-5">
                 <div className="text-xs tracking-[0.14em] uppercase font-bold text-white/60">Phone</div>
-                <div className="font-bold mt-1">+971 4 401 2345</div>
-                <div className="text-xs text-white/60">Sun–Thu, 9am–6pm GST</div>
+                <div className="font-bold mt-1">+91 8750112578</div>
+                <div className="font-bold mt-0.5">+91 8796659492</div>
+                <div className="text-xs text-white/60 mt-1">PAN India Service</div>
+              </div>
+              <div className="sm:col-span-2 rounded-2xl bg-white/10 backdrop-blur border border-white/10 p-5">
+                <div className="text-xs tracking-[0.14em] uppercase font-bold text-white/60">Our Office — Asjorax Consulting (OPC) Private Limited</div>
+                <div className="font-bold mt-1">Swaraj Puri Road, Near Fire Station, Gaya, Bihar – 823001, India.</div>
+                <div className="text-xs text-white/70 mt-1">Service Coverage: Serving Businesses Across India (PAN India).</div>
               </div>
             </div>
           </div>

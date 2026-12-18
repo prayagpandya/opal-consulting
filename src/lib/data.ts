@@ -26,6 +26,32 @@ export const services = [
     process: ["Profile", "Source", "Assess", "Onboard"]
   },
   {
+    slug: "compliance-governance",
+    title: "Compliance & Governance",
+    short: "Protect your business. Build stakeholder confidence.",
+    description: "We help organisations build robust compliance frameworks and governance structures that reduce risk, meet regulatory requirements, and build trust with stakeholders. Our advisors bring deep regulatory knowledge across multiple sectors.",
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&auto=format&fit=crop&q=60",
+    icon: "⬙",
+    color: "from-stone-800 to-zinc-900",
+    challenges: ["Regulatory compliance assessment and gap analysis", "Policy and procedure development", "Corporate governance framework design", "Board and committee advisory support"],
+    idealFor: "Regulated industries and organisations seeking to strengthen governance and reduce risk.",
+    benefits: ["Reduced risk", "Stakeholder trust", "Regulatory adherence"],
+    process: ["Assess", "Design", "Implement", "Monitor"]
+  },
+  {
+    slug: "payroll-management-administration",
+    title: "Payroll Management & Administration",
+    short: "Accurate, compliant, and timely payroll operations.",
+    description: "We manage end-to-end payroll processing, statutory compliance, tax deductions, and employee benefits administration so your team gets paid accurately and on time, every cycle.",
+    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&auto=format&fit=crop&q=60",
+    icon: "❖",
+    color: "from-emerald-900 to-slate-900",
+    challenges: ["End-to-end monthly payroll processing", "Statutory compliance, PF/ESI & TDS filings", "Leave, attendance, and reimbursement tracking", "Full & final settlement and payslip automation"],
+    idealFor: "Growing businesses and enterprises seeking error-free, compliant payroll administration.",
+    benefits: ["100% statutory compliance", "Zero payroll errors", "Time saved for HR teams"],
+    process: ["Collect", "Validate", "Process", "Disburse"]
+  },
+  {
     slug: "corporate-training",
     title: "Corporate Training",
     short: "Building capability at every level of your organisation.",
@@ -143,19 +169,6 @@ export const services = [
     process: ["Assess", "Strategize", "Implement", "Adopt"]
   },
   {
-    slug: "compliance-governance",
-    title: "Compliance & Governance",
-    short: "Protect your business. Build stakeholder confidence.",
-    description: "We help organisations build robust compliance frameworks and governance structures that reduce risk, meet regulatory requirements, and build trust with stakeholders. Our advisors bring deep regulatory knowledge across multiple sectors.",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&auto=format&fit=crop&q=60",
-    icon: "⬙",
-    color: "from-stone-800 to-zinc-900",
-    challenges: ["Regulatory compliance assessment and gap analysis", "Policy and procedure development", "Corporate governance framework design", "Board and committee advisory support"],
-    idealFor: "Regulated industries and organisations seeking to strengthen governance and reduce risk.",
-    benefits: ["Reduced risk", "Stakeholder trust", "Regulatory adherence"],
-    process: ["Assess", "Design", "Implement", "Monitor"]
-  },
-  {
     slug: "ai-consulting",
     title: "AI Consulting",
     short: "Harness the power of AI — strategically, responsibly, and at scale.",
@@ -182,9 +195,9 @@ export const industries = [
 ];
 
 export const jobs = [
-  { id: "inside-sales", title: "Inside Sales", dept: "Sales", loc: "Dubai", location: "Dubai, UAE", type: "Full-time", exp: "1-5 years", desc: "Drive outbound and inbound client acquisition across the GCC.", req: ["1-5 years experience in B2B inside sales", "Strong communication and CRM skills"] },
-  { id: "field-sales", title: "Field Sales", dept: "Sales", loc: "Riyadh", location: "Riyadh, KSA", type: "Full-time", exp: "1-5 years", desc: "Build enterprise client relationships and close consulting engagements.", req: ["1-5 years experience in field/enterprise sales", "Proven track record meeting targets"] },
-  { id: "hr-consultant", title: "HR Consultant", dept: "Human Capital", loc: "Doha", location: "Doha, Qatar", type: "Full-time", exp: "1-5 years", desc: "Design and implement HR frameworks and talent transformations.", req: ["1-5 years experience in HR consulting"] }
+  { id: "inside-sales", title: "Inside Sales", dept: "Sales", loc: "Gurgaon, Delhi, India", location: "Gurgaon, Delhi, India", type: "Full-time", exp: "1-5 years", desc: "Drive outbound and inbound client acquisition across the GCC.", req: ["1-5 years experience in B2B inside sales", "Strong communication and CRM skills"] },
+  { id: "field-sales", title: "Field Sales", dept: "Sales", loc: "Gurgaon, Delhi, India", location: "Gurgaon, Delhi, India", type: "Full-time", exp: "1-5 years", desc: "Build enterprise client relationships and close consulting engagements.", req: ["1-5 years experience in field/enterprise sales", "Proven track record meeting targets"] },
+  { id: "hr-consultant", title: "HR Consultant", dept: "Human Capital", loc: "Gurgaon, Delhi, India", location: "Gurgaon, Delhi, India", type: "Full-time", exp: "1-5 years", desc: "Design and implement HR frameworks and talent transformations.", req: ["1-5 years experience in HR consulting"] }
 ];
 
 export const caseStudies = [
@@ -195,10 +208,10 @@ export const caseStudies = [
     industry: "Financial Services",
     image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=60",
     challenge: "When a mid-sized financial services company needed to double its headcount in 18 months while maintaining culture and compliance.",
-    strategy: "Opal designed and delivered an end-to-end talent and operations strategy that made it possible.",
+    strategy: "Asjorax Consulting designed and delivered an end-to-end talent and operations strategy that made it possible.",
     execution: "End-to-end talent and operations strategy delivery.",
     results: ["Headcount doubled", "Maintained culture", "Ensured compliance"],
-    quote: "Opal made our rapid growth possible without losing our identity.",
+    quote: "Asjorax Consulting made our rapid growth possible without losing our identity.",
     person: "CEO, Financial Services Firm"
   },
   {
@@ -224,7 +237,7 @@ export const caseStudies = [
     strategy: "We helped align the people strategy and rebuild engagement from the ground up.",
     execution: "Cultural integration and engagement programs implemented.",
     results: ["Aligned people strategy", "Rebuilt engagement", "Unified leadership team"],
-    quote: "Opal helped us become one unified organization.",
+    quote: "Asjorax Consulting helped us become one unified organization.",
     person: "CHRO, Retail Group"
   },
   {

@@ -26,8 +26,7 @@ export default function InsightsPage() {
         <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, black 1px, transparent 0)", backgroundSize: "32px 32px" }} />
         <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <motion.div variants={fadeUp}>
-            <div className="inline-flex px-3 py-1.5 rounded-full bg-white border border-black/5 text-[11px] font-bold tracking-[0.14em] uppercase text-[#0C3226]/60 shadow-sm">The Opal Journal • Editorial • Monthly</div>
-            <h1 className="mt-4 font-serif text-[42px] lg:text-[64px] leading-[0.9] text-[#0C3226]">Ideas with<br />utility.</h1>
+            <h1 className="font-serif text-[42px] lg:text-[64px] leading-[0.9] text-[#0C3226]">Ideas with<br />utility.</h1>
             <p className="mt-4 max-w-[560px] text-[16px] leading-7 text-[#0C3226]/60">Research, field notes, and playbooks from the front line — written for leaders, not algorithms.</p>
           </motion.div>
           <motion.div variants={fadeUp} className="flex items-center gap-3">
@@ -87,7 +86,7 @@ export default function InsightsPage() {
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mt-12 rounded-[24px] bg-[#0C3226] text-white p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 luxury-shadow-dark relative overflow-hidden">
           <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
           <div className="relative z-10">
-            <h3 className="font-serif text-[28px] leading-tight">Subscribe to The Opal Letter</h3>
+            <h3 className="font-serif text-[28px] leading-tight">Subscribe to The Asjorax Letter</h3>
             <p className="text-white/70 text-sm mt-2 max-w-[400px]">Monthly board-level insight. No spam. Unsubscribe anytime.</p>
           </div>
           <form action="/thank-you" className="flex gap-3 w-full lg:w-auto relative z-10">

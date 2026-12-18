@@ -24,8 +24,8 @@ export default function CSRPage() {
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-7 text-white">
-            <motion.div variants={fadeUp} className="inline-flex px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold tracking-[0.14em] uppercase">Corporate Social Responsibility</motion.div>
-            <motion.p variants={fadeUp} className="mt-4 text-white/70 max-w-[560px] text-[17px] leading-7">At Opal Management & Consulting, Corporate Social Responsibility is an integral part of our organizational philosophy. We believe that responsible businesses create lasting value not only for their clients but also for employees, communities, industries, and society at large.</motion.p>
+            <motion.h1 variants={fadeUp} className="font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight">Corporate Social <span className="italic font-light text-white/40">Responsibility</span></motion.h1>
+            <motion.p variants={fadeUp} className="mt-4 text-white/70 max-w-[560px] text-[17px] leading-7">At Asjorax Consulting (OPC) Private Limited, Corporate Social Responsibility is an integral part of our organizational philosophy. We believe that responsible businesses create lasting value not only for their clients but also for employees, communities, industries, and society at large.</motion.p>
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="lg:col-span-5">
             <div className="rounded-[28px] overflow-hidden luxury-shadow-dark bg-white p-2 hover:scale-[1.02] transition duration-500">

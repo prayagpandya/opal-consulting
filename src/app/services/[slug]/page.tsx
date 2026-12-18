@@ -110,7 +110,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
 
         {/* Sidebar */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="rounded-[20px] bg-white border border-black/5 p-6 sticky top-28">
+          <div className="rounded-[20px] bg-white border border-black/5 p-6 sticky top-36">
             <div className="font-serif text-lg font-bold text-[#0C3226]">Industries we serve with {s.title.toLowerCase()}</div>
             <div className="mt-4 grid grid-cols-2 gap-2">
               {["Financial Services","Healthcare","Technology","Manufacturing","Retail","Public Sector"].map(ind=>(

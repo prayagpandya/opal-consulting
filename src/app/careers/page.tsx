@@ -12,29 +12,12 @@ export default function CareersPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C3226] via-[#0C3226]/90 to-transparent" />
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <div className="inline-flex px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold tracking-[0.14em] uppercase">Careers • Life at Opal • Hiring Process</div>
-            <h1 className="mt-4 font-serif text-[42px] lg:text-[60px] leading-[0.9]">Do the best work<br /><span className="italic font-light text-white/80">of your career.</span></h1>
+          <div className="lg:col-span-12">
+            <h1 className="font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight">Careers <span className="italic font-light text-white/40">at Asjorax Consulting</span></h1>
             <p className="mt-4 text-white/70 max-w-[560px] text-[16px] leading-7">We hire for slope, not just y-intercept. Growth sprints, sponsorship, and profit share for all. If you love craft, candour, and accountability — you’ll love it here.</p>
             <div className="mt-6 flex gap-3">
               <a href="#open" className="inline-flex bg-white text-[#0C3226] px-6 py-3 rounded-full font-bold text-sm">View open roles ↗</a>
-              <Link href="/wellbeing" className="inline-flex bg-white/10 border border-white/20 px-6 py-3 rounded-full font-bold text-sm backdrop-blur">Life at Opal</Link>
-            </div>
-          </div>
-          <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-            {[
-              ["94%", "Offer accept"],
-              ["42", "Nationalities"],
-              ["4.8★", "Glassdoor"],
-            ].map(([k,l])=>(
-              <div key={k} className="rounded-2xl bg-white/10 backdrop-blur border border-white/10 p-5 text-center">
-                <div className="font-serif text-xl font-bold">{k}</div>
-                <div className="text-[11px] tracking-[0.14em] uppercase font-bold text-white/70">{l}</div>
-              </div>
-            ))}
-            <div className="col-span-3 rounded-2xl bg-white text-[#0C3226] p-5 flex items-center gap-4">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=60" alt="" className="w-10 h-10 rounded-full object-cover" />
-              <div className="text-sm"><span className="font-bold">Hiring Process:</span> Screening → Case → Partners → Offer (2 weeks avg)</div>
+              <Link href="/wellbeing" className="inline-flex bg-white/10 border border-white/20 px-6 py-3 rounded-full font-bold text-sm backdrop-blur">Life at Asjorax Consulting</Link>
             </div>
           </div>
         </div>

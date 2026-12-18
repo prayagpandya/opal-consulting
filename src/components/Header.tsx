@@ -19,33 +19,29 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b ${
-          scrolled || mega || mobileOpen
-            ? "bg-[#FDFCF8]/95 backdrop-blur-xl border-black/5 shadow-[0_8px_32px_rgba(12,50,38,0.08)]"
-            : "bg-transparent border-transparent"
-        }`}
+        className="fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b bg-[#FDFCF8]/95 backdrop-blur-xl border-black/5 shadow-[0_8px_32px_rgba(12,50,38,0.08)]"
         onMouseLeave={() => setMega(null)}
       >
         {/* Top bar */}
-        <div className="hidden lg:flex items-center justify-between px-8 xl:px-12 py-2 text-[11px] tracking-[0.12em] uppercase font-semibold border-b border-black/5 bg-[#0C3226] text-white/90">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> Partnering Globally including Dubai, Saudi, Riyadh, USA, UK, France</span>
-            <span className="opacity-50 hidden xl:inline">|</span>
-            <span className="hidden xl:inline">Strategic Solutions. Sustainable Growth.</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="mailto:hello@opalconsulting.ae" className="hover:text-white transition">hello@opalconsulting.ae</a>
-            <a href="tel:+97144012345" className="hover:text-white transition">+971 4 401 2345</a>
+        <div className="hidden lg:block border-b border-black/5 bg-[#0C3226] text-white/90 text-[11px] tracking-[0.12em] uppercase font-semibold">
+          <div className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-2 flex items-center justify-between">
+            <div className="flex items-center gap-6">
+              <span>Strategic Solutions. Sustainable Growth.</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <a href="mailto:asjad.alam@asjorax.com" className="hover:text-white transition">asjad.alam@asjorax.com</a>
+              <a href="tel:+918750112578" className="hover:text-white transition">+91 8750112578</a>
+            </div>
           </div>
         </div>
 
         <div className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12">
-          <div className="flex h-[72px] lg:h-[84px] items-center justify-between gap-6">
+          <div className="flex h-[76px] lg:h-[88px] items-center justify-between gap-6">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <Link href="/" className="flex items-center gap-3 shrink-0 group py-2">
               <div className="relative">
-                <div className="flex items-center justify-center h-14 lg:h-16">
-                  <img src="/logos/logo-primary.png" alt="Opal Management & Consulting" className="h-full w-auto object-contain mix-blend-multiply" />
+                <div className="flex items-center justify-center h-12 lg:h-14">
+                  <img src="/logos/logo-primary.png" alt="Asjorax Consulting" className="h-full w-auto object-contain mix-blend-multiply" />
                 </div>
               </div>
             </Link>
@@ -53,7 +49,6 @@ export default function Header() {
             {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
               {[
-                { label: "Home", href: "/" },
                 { label: "About", href: "/about" },
               ].map((l) => {
                 const active = pathname === l.href;
@@ -61,7 +56,7 @@ export default function Header() {
                   <Link
                     key={l.label}
                     href={l.href}
-                    className={`px-3 xl:px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.04em] transition ${
+                    className={`px-3 xl:px-4 py-2 rounded-full text-[15px] font-semibold tracking-[0.04em] transition ${
                       active ? "bg-[#0C3226] text-white" : "text-[#0C3226]/80 hover:text-[#0C3226]"
                     }`}
                   >
@@ -77,7 +72,7 @@ export default function Header() {
                 <Link
                   href="/services"
                   onClick={() => setMega(null)}
-                  className={`px-3 xl:px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.04em] flex items-center gap-1.5 transition ${
+                  className={`px-3 xl:px-4 py-2 rounded-full text-[15px] font-semibold tracking-[0.04em] flex items-center gap-1.5 transition ${
                     pathname.startsWith("/services")
                       ? "bg-[#0C3226] text-white"
                       : mega === "services"
@@ -126,16 +121,18 @@ export default function Header() {
                 </AnimatePresence>
               </div>
               {[
+                { label: "Case Studies", href: "/case-studies" },
+                { label: "Insights", href: "/insights" },
                 { label: "CSR", href: "/csr" },
                 { label: "Employee Well-being", href: "/wellbeing" },
-                { label: "Contact", href: "/contact" },
+                { label: "Careers", href: "/careers" },
               ].map((l) => {
                 const active = pathname === l.href;
                 return (
                   <Link
                     key={l.label}
                     href={l.href}
-                    className={`px-3 xl:px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.04em] transition ${
+                    className={`px-3 xl:px-4 py-2 rounded-full text-[15px] font-semibold tracking-[0.04em] transition ${
                       active ? "bg-[#0C3226] text-white" : "text-[#0C3226]/80 hover:text-[#0C3226]"
                     }`}
                   >
@@ -147,8 +144,8 @@ export default function Header() {
 
             {/* Actions */}
             <div className="flex items-center gap-2 lg:gap-3">
-              <Link href="/contact" className="hidden lg:inline-flex items-center gap-2 bg-[#0C3226] text-white px-5 xl:px-6 py-3 rounded-full text-[13px] font-bold tracking-[0.06em] uppercase hover:bg-[#143D30] transition luxury-shadow">
-                Book Consultation <span>↗</span>
+              <Link href="/contact" className="hidden lg:inline-flex items-center gap-2 bg-[#0C3226] text-white px-5 xl:px-6 py-3 rounded-full text-[15px] font-bold tracking-[0.06em] uppercase hover:bg-[#143D30] transition luxury-shadow">
+                Contact Us <span>↗</span>
               </Link>
               <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 grid place-items-center rounded-full bg-[#0C3226] text-white">
                 <span className="text-lg leading-none">{mobileOpen ? "✕" : "☰"}</span>

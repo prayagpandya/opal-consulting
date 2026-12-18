@@ -32,6 +32,12 @@ body {
   color: #0F172A;
   overflow-x: hidden;
 }
+a, button, [role="button"], input[type="submit"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
 
 /* Typography */
 h1, h2, h3, h4 {

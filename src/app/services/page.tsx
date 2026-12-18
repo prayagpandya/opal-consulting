@@ -29,11 +29,8 @@ export default function ServicesPage() {
 
         <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-end">
           <div>
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold tracking-[0.2em] uppercase text-emerald-400 backdrop-blur-md shadow-2xl">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> 13 Practices • One Integrated Approach
-            </motion.div>
-            <motion.h1 variants={fadeUp} className="mt-8 font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight">
-              Services<br /><span className="italic font-light text-white/40">designed for</span> impact.
+            <motion.h1 variants={fadeUp} className="font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight">
+              Our <span className="italic font-light text-white/40">Services</span>
             </motion.h1>
           </div>
           <motion.div variants={fadeUp} className="lg:pb-4">
@@ -126,7 +123,7 @@ export default function ServicesPage() {
           {/* Opal */}
           <div className="relative z-10 p-8">
             <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-emerald-600 mb-3">Our Approach</div>
-            <h3 className="font-serif text-3xl leading-tight text-[#08231A]">The Opal Difference</h3>
+            <h3 className="font-serif text-3xl leading-tight text-[#08231A]">The Asjorax Consulting Difference</h3>
             <ul className="mt-6 space-y-4 text-sm font-bold text-[#08231A]">
               {[
                 "Partner on the work, every day",

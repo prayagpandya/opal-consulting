@@ -11,7 +11,7 @@ export default function ThankYou(){
           <Link href="/" className="inline-flex justify-center bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm">Back to Home ↗</Link>
           <Link href="/insights" className="inline-flex justify-center bg-white border border-black/10 px-6 py-3 rounded-full font-bold text-sm">Visit Journal</Link>
         </div>
-        <div className="mt-8 text-xs text-[#0C3226]/40">Reference ID: OPAL-7842 • Encrypted & confidential</div>
+        <div className="mt-8 text-xs text-[#0C3226]/40">Reference ID: ASJ-7842 • Encrypted & confidential</div>
       </div>
     </div>
   );
