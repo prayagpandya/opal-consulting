@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { services } from "@/lib/data";
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mega, setMega] = useState<null | "services" | "industries">(null);
@@ -27,7 +29,7 @@ export default function Header() {
         {/* Top bar */}
         <div className="hidden lg:flex items-center justify-between px-8 xl:px-12 py-2 text-[11px] tracking-[0.12em] uppercase font-semibold border-b border-black/5 bg-[#0C3226] text-white/90">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> Dubai • Riyadh • Doha • Muscat</span>
+            <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> Partnering Globally including Dubai, Saudi, Riyadh, USA, UK, France</span>
             <span className="opacity-50 hidden xl:inline">|</span>
             <span className="hidden xl:inline">Strategic Solutions. Sustainable Growth.</span>
           </div>
@@ -53,26 +55,94 @@ export default function Header() {
               {[
                 { label: "Home", href: "/" },
                 { label: "About", href: "/about" },
-              ].map((l) => (
-                <Link key={l.label} href={l.href} className="px-3 xl:px-4 py-2 text-[13px] font-semibold tracking-[0.06em] uppercase text-[#0C3226]/80 hover:text-[#0C3226] transition">
-                  {l.label}
-                </Link>
-              ))}
-              <button
+              ].map((l) => {
+                const active = pathname === l.href;
+                return (
+                  <Link
+                    key={l.label}
+                    href={l.href}
+                    className={`px-3 xl:px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.04em] transition ${
+                      active ? "bg-[#0C3226] text-white" : "text-[#0C3226]/80 hover:text-[#0C3226]"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
+              <div
+                className="relative"
                 onMouseEnter={() => setMega("services")}
-                className={`px-3 xl:px-4 py-2 text-[13px] font-semibold tracking-[0.06em] uppercase flex items-center gap-1.5 transition ${mega==="services" ? "text-[#0C3226]" : "text-[#0C3226]/80 hover:text-[#0C3226]"}`}
+                onMouseLeave={() => setMega(null)}
               >
-                Services <span className={`transition ${mega==="services"?"rotate-180":""}`}>⌄</span>
-              </button>
+                <Link
+                  href="/services"
+                  onClick={() => setMega(null)}
+                  className={`px-3 xl:px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.04em] flex items-center gap-1.5 transition ${
+                    pathname.startsWith("/services")
+                      ? "bg-[#0C3226] text-white"
+                      : mega === "services"
+                      ? "text-[#0C3226]"
+                      : "text-[#0C3226]/80 hover:text-[#0C3226]"
+                  }`}
+                >
+                  Services
+                  <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${mega === "services" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </Link>
+
+                <AnimatePresence>
+                  {mega === "services" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.18, ease: "easeOut" }}
+                      className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[740px] xl:w-[820px] z-50"
+                    >
+                      <div className="rounded-2xl bg-[#FDFCF8] border border-black/10 shadow-[0_24px_64px_rgba(0,0,0,0.14)] p-5">
+                        <div className="grid grid-cols-3 gap-2">
+                          {services.map((s) => (
+                            <Link
+                              key={s.slug}
+                              href={`/services/${s.slug}`}
+                              onClick={() => setMega(null)}
+                              className="group flex items-center gap-2.5 rounded-xl bg-white border border-black/5 p-2.5 hover:shadow-md hover:border-black/10 transition"
+                            >
+                              <div className="w-7 h-7 shrink-0 rounded-full bg-[#0C3226] text-white grid place-items-center text-xs">{s.icon}</div>
+                              <div className="font-semibold text-[12px] leading-tight text-[#0C3226] group-hover:text-[#1B4D3E] line-clamp-2">{s.title}</div>
+                            </Link>
+                          ))}
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-black/5 flex items-center justify-between">
+                          <span className="text-[11px] font-semibold text-[#0C3226]/50">13 Specialized Practices</span>
+                          <Link href="/services" onClick={() => setMega(null)} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C3226] hover:underline">
+                            View all services ↗
+                          </Link>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
               {[
                 { label: "CSR", href: "/csr" },
-                { label: "Employee Wellbeing", href: "/wellbeing" },
+                { label: "Employee Well-being", href: "/wellbeing" },
                 { label: "Contact", href: "/contact" },
-              ].map((l) => (
-                <Link key={l.label} href={l.href} className="px-3 xl:px-4 py-2 text-[13px] font-semibold tracking-[0.06em] uppercase text-[#0C3226]/80 hover:text-[#0C3226] transition">
-                  {l.label}
-                </Link>
-              ))}
+              ].map((l) => {
+                const active = pathname === l.href;
+                return (
+                  <Link
+                    key={l.label}
+                    href={l.href}
+                    className={`px-3 xl:px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.04em] transition ${
+                      active ? "bg-[#0C3226] text-white" : "text-[#0C3226]/80 hover:text-[#0C3226]"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Actions */}
@@ -87,42 +157,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mega menus */}
-        <AnimatePresence>
-          {mega === "services" && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              onMouseLeave={() => setMega(null)}
-              className="absolute inset-x-0 top-full bg-[#FDFCF8] border-t border-black/5 shadow-[0_32px_80px_rgba(0,0,0,0.12)] hidden lg:block max-h-[calc(100vh-116px)] overflow-y-auto"
-            >
-              <div className="mx-auto max-w-[1440px] px-8 xl:px-12 py-8">
-                <div className="grid grid-cols-12 gap-8">
-                  <div className="col-span-3">
-                    <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40 mb-3">Our Expertise — 13 Practices</div>
-                    <h3 className="font-serif text-[28px] leading-none text-[#0C3226]">Built for<br />board-level<br />outcomes.</h3>
-                    <p className="mt-3 text-sm leading-6 text-[#0C3226]/60">One integrated P&L. Partner-led every day. No bait-and-switch.</p>
-                    <Link href="/services" onClick={()=>setMega(null)} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#0C3226] border-b border-[#0C3226] pb-1">View all services ↗</Link>
-                  </div>
-                  <div className="col-span-9 grid grid-cols-3 gap-3">
-                    {services.map((s) => (
-                      <Link key={s.slug} href={`/services/${s.slug}`} onClick={()=>setMega(null)} className="group relative overflow-hidden rounded-2xl bg-white border border-black/5 p-4 hover:shadow-lg hover:border-black/10 transition">
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="w-9 h-9 rounded-full bg-[#0C3226] text-white grid place-items-center text-sm">{s.icon}</div>
-                          <span className="text-[10px] tracking-[0.14em] uppercase font-bold text-[#0C3226]/30 group-hover:text-[#0C3226]/60">0{s.slug.length % 9 + 1}</span>
-                        </div>
-                        <div className="mt-3 font-semibold text-[13px] leading-tight text-[#0C3226] line-clamp-2">{s.title}</div>
-                        <div className="mt-1 text-[11px] leading-5 text-[#0C3226]/55 line-clamp-2">{s.short}</div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
 
         {/* Mobile menu */}

@@ -1,24 +1,49 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import mongoose from "mongoose";
 
-const databaseUrl = process.env.DATABASE_URL;
+const mongodbUri = process.env.MONGODB_URI;
 
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
+if (!mongodbUri) {
+  throw new Error("MONGODB_URI is required");
 }
 
-const globalForDb = globalThis as typeof globalThis & {
-  __arenaNextJsPostgresqlPool?: Pool;
+const uri: string = mongodbUri;
+
+const globalForMongoose = globalThis as typeof globalThis & {
+  __mongooseConnection?: {
+    conn: typeof mongoose | null;
+    promise: Promise<typeof mongoose> | null;
+  };
 };
 
-export const pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  new Pool({
-    connectionString: databaseUrl,
-  });
+const cached = globalForMongoose.__mongooseConnection ?? {
+  conn: null,
+  promise: null,
+};
 
 if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
+  globalForMongoose.__mongooseConnection = cached;
 }
 
-export const db = drizzle(pool);
+/** Connect to MongoDB using a cached Mongoose connection in development. */
+export async function connectDB(): Promise<typeof mongoose> {
+  if (cached.conn) {
+    return cached.conn;
+  }
+
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(uri, {
+      bufferCommands: false,
+    });
+  }
+
+  try {
+    cached.conn = await cached.promise;
+  } catch (error) {
+    cached.promise = null;
+    throw error;
+  }
+
+  return cached.conn;
+}
+
+export default mongoose;

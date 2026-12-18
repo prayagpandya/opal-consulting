@@ -72,24 +72,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-12 grid lg:grid-cols-3 gap-5">
-        {[
-          { city: "Dubai", addr: "DIFC, Gate Village 10, Level 3\nDubai, UAE", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&auto=format&fit=crop&q=60" },
-          { city: "Riyadh", addr: "King Abdullah Financial District\nRiyadh, KSA", img: "https://images.unsplash.com/photo-1578894389772-059632ca2104?w=600&auto=format&fit=crop&q=60" },
-          { city: "Doha & Muscat", addr: "West Bay, Doha • Qurum, Muscat", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&auto=format&fit=crop&q=60" },
-        ].map(o=>(
-          <div key={o.city} className="rounded-[20px] overflow-hidden bg-white border border-black/5">
-            <img src={o.img} alt={o.city} className="w-full h-[180px] object-cover" />
-            <div className="p-6">
-              <div className="font-serif text-lg font-bold text-[#0C3226]">{o.city}</div>
-              <div className="text-sm text-[#0C3226]/60 whitespace-pre-line">{o.addr}</div>
-              <div className="mt-3 text-xs font-bold text-[#0C3226]">Get directions →</div>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pb-12">
+      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-12">
         <div className="rounded-[24px] overflow-hidden bg-[#F6F3EE] border border-black/5 grid lg:grid-cols-2">
           <div className="p-8 lg:p-10">
             <h3 className="font-serif text-[24px] text-[#0C3226]">Frequently Asked</h3>

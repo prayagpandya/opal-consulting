@@ -1,3 +1,4 @@
-// Keep the schema entrypoint present so models can define tables and run
-// `npx drizzle-kit push` without bootstrapping Drizzle config first.
+// Mongoose models and schemas entrypoint.
+// Define your MongoDB schemas and export models here, for example:
+// import mongoose, { Schema, models, model } from "mongoose";
 export {};

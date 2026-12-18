@@ -46,7 +46,6 @@ export default function AboutPage() {
         <div className="lg:col-span-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="sticky top-32">
             <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Our Story</motion.div>
-            <motion.h2 variants={fadeUp} className="mt-3 font-serif text-[32px] leading-none text-[#0C3226]">Boutique agility.<br />Enterprise<br />rigour.</motion.h2>
             <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">Opal was born from a recognition that too many businesses were navigating complex challenges without the right strategic support. Our founders set out to build a firm that combines the rigour of a large consultancy with the agility and personal attention of a boutique practice.</motion.p>
             <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">Every engagement is shaped by a commitment to understanding your unique context and delivering solutions that actually work in practice — not just on paper.</motion.p>
           </motion.div>
@@ -110,34 +109,8 @@ export default function AboutPage() {
         </motion.div>
       </section>
 
-      {/* Leadership detailed */}
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <motion.div variants={fadeUp}>
-            <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Our Team</div>
-            <h2 className="mt-3 font-serif text-[36px] lg:text-[48px] leading-none text-[#0C3226]">Leadership</h2>
-          </motion.div>
-          <motion.p variants={fadeUp} className="max-w-[520px] text-sm text-[#0C3226]/60">Senior practitioners who bring deep expertise and genuine commitment to every client engagement.</motion.p>
-        </motion.div>
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mt-10 grid md:grid-cols-3 gap-5">
-          {[
-            { n: "Asjad Alam", r: "Founder & Managing Director", b: "Has several years of experience in business strategy and organisational transformation. He has led engagements across financial services, healthcare, and consumer goods, and is passionate about helping leaders build organisations that are both high-performing and human-centred.", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&auto=format&fit=crop&q=60" },
-            { n: "Leadership Team Member", r: "Director, People & Talent", b: "A seasoned HR leader with deep expertise in talent acquisition, leadership development, and organisational design. Has built and transformed HR functions at scale across multiple sectors and brings a practical, evidence-based approach to every engagement.", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=60" },
-            { n: "Leadership Team Member", r: "Director, Strategy & Operations", b: "Specialises in business process improvement, digital transformation, and project delivery. With a background in management consulting and technology, helps organisations navigate complexity and execute change with confidence.", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&auto=format&fit=crop&q=60" },
-          ].map(p=>(
-            <motion.div variants={fadeUp} key={p.r} className="rounded-[24px] overflow-hidden bg-white border border-black/5 luxury-shadow hover:shadow-2xl transition duration-500 group">
-              <div className="overflow-hidden">
-                <img src={p.img} alt={p.n} className="w-full h-[300px] object-cover group-hover:scale-105 transition duration-700" />
-              </div>
-              <div className="p-6">
-                <div className="font-bold text-[#0C3226] text-lg">{p.n}</div>
-                <div className="text-xs tracking-[0.1em] uppercase font-bold text-[#0C3226]/50 mt-1">{p.r}</div>
-                <div className="text-sm leading-6 text-[#0C3226]/70 mt-4 border-t border-black/5 pt-4">{p.b}</div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mt-16 text-center">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center">
           <Link href="/contact" className="inline-flex items-center gap-2 bg-[#0C3226] text-white px-8 py-4 rounded-full font-bold text-sm tracking-[0.06em] uppercase hover:bg-[#143D30] transition shadow-lg hover:shadow-xl">Start a conversation ↗</Link>
         </motion.div>
       </section>

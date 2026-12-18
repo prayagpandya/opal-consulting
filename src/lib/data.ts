@@ -182,9 +182,9 @@ export const industries = [
 ];
 
 export const jobs = [
-  { id: "strategy-manager", title: "Strategy Manager", dept: "Consulting", loc: "Dubai", location: "Dubai, UAE", type: "Full-time", exp: "5+ years", desc: "Lead strategy engagements across the GCC.", req: ["5+ years experience in management consulting", "MBA preferred"] },
-  { id: "hr-consultant", title: "Senior HR Consultant", dept: "Human Capital", loc: "Riyadh", location: "Riyadh, KSA", type: "Full-time", exp: "3+ years", desc: "Design and implement HR transformations.", req: ["3+ years experience in HR consulting"] },
-  { id: "operations-analyst", title: "Operations Analyst", dept: "Operations", loc: "Doha", location: "Doha, Qatar", type: "Full-time", exp: "1-3 years", desc: "Support operational efficiency projects.", req: ["Strong analytical skills", "BSc in Engineering or Business"] }
+  { id: "inside-sales", title: "Inside Sales", dept: "Sales", loc: "Dubai", location: "Dubai, UAE", type: "Full-time", exp: "1-5 years", desc: "Drive outbound and inbound client acquisition across the GCC.", req: ["1-5 years experience in B2B inside sales", "Strong communication and CRM skills"] },
+  { id: "field-sales", title: "Field Sales", dept: "Sales", loc: "Riyadh", location: "Riyadh, KSA", type: "Full-time", exp: "1-5 years", desc: "Build enterprise client relationships and close consulting engagements.", req: ["1-5 years experience in field/enterprise sales", "Proven track record meeting targets"] },
+  { id: "hr-consultant", title: "HR Consultant", dept: "Human Capital", loc: "Doha", location: "Doha, Qatar", type: "Full-time", exp: "1-5 years", desc: "Design and implement HR frameworks and talent transformations.", req: ["1-5 years experience in HR consulting"] }
 ];
 
 export const caseStudies = [

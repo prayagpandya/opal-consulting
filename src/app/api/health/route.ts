@@ -1,11 +1,11 @@
-import { db } from "@/db";
-import { sql } from "drizzle-orm";
+import { connectDB } from "@/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    await db.execute(sql`select 1`);
+    const mongoose = await connectDB();
+    await mongoose.connection.db?.admin().ping();
     return Response.json({ ok: true });
   } catch {
     return Response.json({ ok: false }, { status: 500 });

@@ -23,21 +23,16 @@ export default function WellbeingPage() {
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, black 1px, transparent 0)", backgroundSize: "32px 32px" }} />
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-6">
-            <motion.div variants={fadeUp} className="inline-flex px-3 py-1.5 rounded-full bg-white border border-black/5 text-[11px] font-bold tracking-[0.14em] uppercase text-[#0C3226]/60 shadow-sm">Employee Well-Being</motion.div>
-            <motion.h1 variants={fadeUp} className="mt-4 font-serif text-[42px] lg:text-[60px] leading-[0.9] text-[#0C3226]">The foundation of<br /><span className="italic font-light text-[#1B4D3E]">our success.</span></motion.h1>
+            <motion.div variants={fadeUp} className="inline-flex px-5 py-2.5 rounded-full bg-white border border-black/5 text-sm lg:text-base font-bold tracking-[0.14em] uppercase text-[#0C3226]/70 shadow-sm">Employee Well-Being</motion.div>
             <motion.p variants={fadeUp} className="mt-4 text-[#0C3226]/70 max-w-[560px] text-[17px] leading-7">At Opal Management & Consulting, we recognize that our employees are the foundation of our success. We believe that a motivated, healthy, and engaged workforce drives innovation, strengthens client relationships, and delivers sustainable business excellence.</motion.p>
             <motion.div variants={fadeUp} className="mt-6 flex gap-3">
               <Link href="/careers" className="inline-flex bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-[#143D30] transition shadow-md hover:shadow-lg">Join Opal ↗</Link>
             </motion.div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="lg:col-span-6 grid grid-cols-2 gap-4 relative">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=60" alt="Wellbeing" className="w-full h-[320px] object-cover rounded-[24px] luxury-shadow hover:scale-105 transition duration-500" />
-            <div className="space-y-4">
-              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&auto=format&fit=crop&q=60" alt="Team" className="w-full h-[150px] object-cover rounded-[24px] hover:scale-105 transition duration-500 luxury-shadow" />
-              <div className="rounded-[24px] bg-[#0C3226] text-white p-6 luxury-shadow-dark">
-                <div className="font-serif text-xl leading-tight">Empowered.<br />Respected.</div>
-                <div className="text-xs text-white/70 mt-2">Every employee feels valued and supported.</div>
-              </div>
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="lg:col-span-6 relative">
+            <div className="rounded-[24px] bg-[#0C3226] text-white p-8 lg:p-10 luxury-shadow-dark max-w-md lg:ml-auto">
+              <div className="font-serif text-2xl lg:text-3xl leading-tight">Empowered.<br />Respected.</div>
+              <div className="text-sm text-white/70 mt-3">Every employee feels valued and supported.</div>
             </div>
           </motion.div>
         </div>

@@ -61,15 +61,6 @@ export default function HomePage() {
                   Our Services
                 </Link>
               </motion.div>
-
-              <motion.div variants={fadeUp} className="mt-10 grid grid-cols-3 gap-6 border-t border-black/5 pt-8 max-w-[520px]">
-                {stats.slice(0,3).map(s => (
-                  <div key={s.k}>
-                    <div className="font-serif text-[28px] font-bold leading-none text-[#0C3226]">{s.k}</div>
-                    <div className="text-[11px] tracking-[0.14em] uppercase font-bold text-[#0C3226]/40 mt-1">{s.label}</div>
-                  </div>
-                ))}
-              </motion.div>
             </motion.div>
 
             {/* Visual collage */}
@@ -99,10 +90,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-12 lg:py-24">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <motion.div variants={fadeUp} className="lg:col-span-5">
-            <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">About Opal</div>
-            <h2 className="mt-3 font-serif text-[36px] lg:text-[48px] leading-[0.9] text-[#0C3226]">
-              Built on Expertise.<br /><span className="italic font-light text-[#1B4D3E]">Driven by Results.</span>
-            </h2>
+            <div className="text-xl lg:text-2xl tracking-[0.14em] uppercase font-bold text-[#0C3226]/80">About Opal</div>
             <p className="mt-5 text-[16px] leading-7 text-[#0C3226]/70">
               Opal Management & Consulting was founded on a simple belief: that every business — from ambitious SMBs to established corporates — deserves access to world-class consulting expertise.
             </p>
@@ -217,37 +205,6 @@ export default function HomePage() {
             </motion.div>
           </motion.div>
         </div>
-      </section>
-
-      {/* INSIGHTS */}
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <motion.div variants={fadeUp}>
-            <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Insights & Case Studies</div>
-            <h2 className="mt-3 font-serif text-[36px] lg:text-[48px] leading-none text-[#0C3226]">Thinking That<br />Drives Results.</h2>
-          </motion.div>
-          <motion.div variants={fadeUp}>
-            <Link href="/insights" className="inline-flex self-start lg:self-auto items-center gap-2 bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm hover:shadow-lg transition">View all insights ↗</Link>
-          </motion.div>
-        </motion.div>
-
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mt-10 grid lg:grid-cols-3 gap-5">
-          {caseStudies.slice(0,3).map((c) => (
-            <motion.div variants={fadeUp} key={c.slug} className="group rounded-[24px] overflow-hidden bg-white text-[#0C3226] flex flex-col border border-black/5 shadow-sm hover:shadow-2xl transition duration-500">
-              <Link href="/insights" className="absolute inset-0 z-20" />
-              <div className="relative h-[220px] overflow-hidden">
-                <img src={c.image} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                <div className="absolute left-4 top-4 px-3 py-1.5 rounded-full bg-white text-[11px] font-bold tracking-[0.14em] uppercase shadow-md">{c.industry}</div>
-              </div>
-              <div className="p-6 flex-1 flex flex-col relative z-10">
-                <div className="text-[11px] tracking-[0.14em] uppercase font-bold text-[#0C3226]/40">{c.client}</div>
-                <div className="mt-1 font-serif text-[18px] leading-tight font-bold">{c.title}</div>
-                <div className="mt-2 text-sm leading-5 text-[#0C3226]/60 line-clamp-2">{c.challenge}</div>
-                <div className="mt-6 flex items-center gap-2 text-sm font-bold">Read story <span className="group-hover:translate-x-1 transition">→</span></div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
       </section>
 
       {/* FINAL CTA */}

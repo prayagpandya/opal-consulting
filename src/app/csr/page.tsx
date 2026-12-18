@@ -25,7 +25,6 @@ export default function CSRPage() {
         <div className="relative mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-7 text-white">
             <motion.div variants={fadeUp} className="inline-flex px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold tracking-[0.14em] uppercase">Corporate Social Responsibility</motion.div>
-            <motion.h1 variants={fadeUp} className="mt-4 font-serif text-[42px] lg:text-[60px] leading-[0.9]">Creating Sustainable<br /><span className="italic font-light text-white/80">Value.</span></motion.h1>
             <motion.p variants={fadeUp} className="mt-4 text-white/70 max-w-[560px] text-[17px] leading-7">At Opal Management & Consulting, Corporate Social Responsibility is an integral part of our organizational philosophy. We believe that responsible businesses create lasting value not only for their clients but also for employees, communities, industries, and society at large.</motion.p>
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="lg:col-span-5">
@@ -43,15 +42,14 @@ export default function CSRPage() {
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 py-12 lg:py-20 grid lg:grid-cols-12 gap-10">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-4">
           <div className="sticky top-32">
-            <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Our Mission</motion.div>
-            <motion.h2 variants={fadeUp} className="mt-3 font-serif text-[32px] leading-none text-[#0C3226]">Responsible<br />management &<br />consulting.</motion.h2>
+            <motion.div variants={fadeUp} className="text-xl lg:text-2xl tracking-[0.14em] uppercase font-bold text-[#0C3226]">Our Mission</motion.div>
             <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">Our mission is to create meaningful value by helping organizations improve performance, supporting professionals in achieving their career aspirations, and promoting responsible business practices that benefit society.</motion.p>
             <motion.p variants={fadeUp} className="mt-4 text-sm leading-6 text-[#0C3226]/60">We are committed to building stronger organizations, developing capable leaders, and fostering inclusive opportunities that contribute to national development.</motion.p>
           </div>
         </motion.div>
 
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-8 space-y-8">
-          <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Focus Areas</motion.div>
+          <motion.div variants={fadeUp} className="text-xl lg:text-2xl tracking-[0.14em] uppercase font-bold text-[#0C3226]">Focus Areas</motion.div>
           <div className="grid sm:grid-cols-2 gap-6">
             {[
               { title: "Organizational Development", desc: "Strong organizations build strong economies. We support businesses in improving their structure, efficiency, leadership, and strategic planning." },
@@ -73,29 +71,6 @@ export default function CSRPage() {
         </motion.div>
       </section>
 
-      <section className="bg-[#F6F3EE] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center max-w-[720px] mx-auto">
-            <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Key Pillars</motion.div>
-            <motion.h2 variants={fadeUp} className="mt-3 font-serif text-[36px] leading-none text-[#0C3226]">Integrated CSR,<br />not a side project.</motion.h2>
-          </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mt-10 grid lg:grid-cols-3 gap-5">
-            {csrPillars.map(p=>(
-              <motion.div variants={fadeUp} key={p.title} className="rounded-[24px] overflow-hidden bg-white border border-black/5 luxury-shadow flex flex-col hover:shadow-2xl transition duration-500">
-                <div className="overflow-hidden">
-                  <img src={p.image} alt={p.title} className="w-full h-[220px] object-cover hover:scale-105 transition duration-700" />
-                </div>
-                <div className="p-7 flex-1">
-                  <div className="w-10 h-10 rounded-full bg-[#0C3226] text-white grid place-items-center shadow-md">✦</div>
-                  <h3 className="mt-4 font-serif text-xl font-bold text-[#0C3226]">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#0C3226]/60">{p.desc}</p>
-                  <div className="mt-4 inline-flex px-3 py-1.5 rounded-full bg-[#F6F3EE] text-[11px] font-bold text-[#0C3226]">{p.metric}</div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 }
