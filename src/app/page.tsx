@@ -59,7 +59,7 @@ export default function HomePage() {
               </motion.h1>
 
               <motion.p variants={fadeUp} className="mt-6 text-[17px] leading-7 text-[#0C3226]/65 max-w-[520px] text-balance">
-                From strategy to execution, we bring deep expertise across 13 specializations — tailored to the unique needs of corporates and growing SMBs.
+                From strategy to execution, we bring deep expertise across 14 specializations — tailored to the unique needs of corporates and growing SMBs.
               </motion.p>
 
               <motion.div variants={fadeUp} className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -81,7 +81,7 @@ export default function HomePage() {
                 {/* Floating elements with subtle animation */}
                 <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }} className="absolute -left-3 sm:-left-6 top-[14%] bg-white rounded-2xl p-4 shadow-[0_20px_48px_rgba(0,0,0,0.14)] border border-black/5 max-w-[210px] hidden sm:block">
                   <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-emerald-700"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Transform</div>
-                  <div className="mt-2 text-sm font-bold leading-tight text-[#0C3226]">13 Specializations</div>
+                  <div className="mt-2 text-sm font-bold leading-tight text-[#0C3226]">14 Specializations</div>
                   <div className="text-xs text-[#0C3226]/60">One integrated partner</div>
                 </motion.div>
 
@@ -105,7 +105,7 @@ export default function HomePage() {
             <ul className="mt-5 space-y-2.5 text-sm text-[#0C3226]/80">
               <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Partner-led engagements from day one</li>
               <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Practical solutions tailored to your business stage</li>
-              <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Measurable outcomes across 13 specialised practices</li>
+              <li className="flex items-center gap-2.5"><span className="w-5 h-5 rounded-full bg-[#0C3226] text-white grid place-items-center text-[10px]">✓</span> Measurable outcomes across 14 specialised practices</li>
             </ul>
 
             <Link href="/about" className="mt-8 inline-flex items-center gap-2 bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm">Our Story ↗</Link>

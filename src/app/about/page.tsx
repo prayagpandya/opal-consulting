@@ -29,7 +29,7 @@ export default function AboutPage() {
             <motion.p variants={fadeUp} className="mt-6 text-white/75 max-w-[580px] text-[17px] leading-7">Asjorax Consulting (OPC) Private Limited was founded on a simple belief: that every business — from ambitious SMBs to established corporates — deserves access to world-class consulting expertise.</motion.p>
             <motion.p variants={fadeUp} className="mt-4 text-white/70 max-w-[580px] text-[16px] leading-7">Across HR, talent acquisition, leadership development, strategy, and operational transformation, we partner directly with founders, CEOs, and boards to turn complex challenges into measurable, sustainable growth.</motion.p>
             <motion.div variants={fadeUp} className="mt-7 flex flex-wrap gap-3">
-              {["Partner-Led Delivery", "13 Specialized Practices", "Global Reach"].map((tag) => (
+              {["Partner-Led Delivery", "14 Specialized Practices", "Global Reach"].map((tag) => (
                 <span key={tag} className="px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-[0.08em] uppercase text-white/90">
                   {tag}
                 </span>

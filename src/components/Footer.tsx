@@ -63,7 +63,7 @@ export default function Footer() {
               {services.slice(0,8).map(s=>(
                 <li key={s.slug}><Link href={`/services/${s.slug}`} className="hover:text-white transition leading-tight block">{s.title}</Link></li>
               ))}
-              <li><Link href="/services" className="text-white font-bold underline underline-offset-4">View all 13 →</Link></li>
+              <li><Link href="/services" className="text-white font-bold underline underline-offset-4">View all 14 →</Link></li>
             </ul>
           </div>
 
@@ -90,7 +90,7 @@ export default function Footer() {
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms & Conditions</Link>
-            <a href="#" className="hover:text-white transition">Sitemap</a>
+            <Link href="/sitemap.xml" className="hover:text-white transition">Sitemap</Link>
           </div>
         </div>
       </div>

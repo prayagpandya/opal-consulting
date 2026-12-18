@@ -110,7 +110,7 @@ export default function Header() {
                           ))}
                         </div>
                         <div className="mt-3 pt-3 border-t border-black/5 flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-[#0C3226]/50">13 Specialized Practices</span>
+                          <span className="text-[11px] font-semibold text-[#0C3226]/50">14 Specialized Practices</span>
                           <Link href="/services" onClick={() => setMega(null)} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C3226] hover:underline">
                             View all services ↗
                           </Link>
