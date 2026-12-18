@@ -161,25 +161,59 @@ export default function Header() {
           {mobileOpen && (
             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="lg:hidden bg-[#FDFCF8] border-t border-black/5 overflow-hidden">
               <div className="px-5 py-6 space-y-1 max-h-[80vh] overflow-y-auto">
-                <Link href="/" onClick={()=>setMobileOpen(false)} className="block py-3 text-lg font-bold border-b border-black/5">Home</Link>
-                <Link href="/about" onClick={()=>setMobileOpen(false)} className="block py-3 text-lg font-bold border-b border-black/5">About</Link>
+                <Link
+                  href="/about"
+                  onClick={() => setMobileOpen(false)}
+                  className={`block py-3 px-3 rounded-xl text-lg font-bold border-b border-black/5 ${
+                    pathname === "/about" ? "bg-[#0C3226] text-white" : "text-[#0C3226]"
+                  }`}
+                >
+                  About
+                </Link>
                 <details className="group border-b border-black/5">
-                  <summary className="list-none py-3 flex items-center justify-between text-lg font-bold">Services <span className="group-open:rotate-180 transition">⌄</span></summary>
-                  <div className="pb-4 grid grid-cols-1 gap-2">
-                    {services.map(s=>(
-                      <Link key={s.slug} href={`/services/${s.slug}`} onClick={()=>setMobileOpen(false)} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-black/5">
+                  <summary
+                    className={`list-none py-3 px-3 rounded-xl flex items-center justify-between text-lg font-bold cursor-pointer ${
+                      pathname.startsWith("/services") ? "bg-[#0C3226] text-white" : "text-[#0C3226]"
+                    }`}
+                  >
+                    <Link href="/services" onClick={() => setMobileOpen(false)}>Services</Link>
+                    <svg className="w-4 h-4 group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </summary>
+                  <div className="pb-4 pt-2 grid grid-cols-1 gap-2">
+                    {services.map((s) => (
+                      <Link key={s.slug} href={`/services/${s.slug}`} onClick={() => setMobileOpen(false)} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-black/5">
                         <span className="w-8 h-8 rounded-full bg-[#0C3226] text-white grid place-items-center text-xs">{s.icon}</span>
-                        <span className="text-sm font-semibold">{s.title}</span>
+                        <span className="text-sm font-semibold text-[#0C3226]">{s.title}</span>
                       </Link>
                     ))}
                   </div>
                 </details>
-                <Link href="/csr" onClick={()=>setMobileOpen(false)} className="block py-3 text-lg font-bold border-b border-black/5">CSR</Link>
-                <Link href="/wellbeing" onClick={()=>setMobileOpen(false)} className="block py-3 text-lg font-bold border-b border-black/5">Employee Wellbeing</Link>
-                <Link href="/contact" onClick={()=>setMobileOpen(false)} className="mt-6 flex items-center justify-center gap-2 bg-[#0C3226] text-white py-4 rounded-full font-bold">Book Consultation ↗</Link>
+                {[
+                  { label: "Case Studies", href: "/case-studies" },
+                  { label: "Insights", href: "/insights" },
+                  { label: "CSR", href: "/csr" },
+                  { label: "Employee Well-being", href: "/wellbeing" },
+                  { label: "Careers", href: "/careers" },
+                ].map((l) => (
+                  <Link
+                    key={l.label}
+                    href={l.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block py-3 px-3 rounded-xl text-lg font-bold border-b border-black/5 ${
+                      pathname === l.href ? "bg-[#0C3226] text-white" : "text-[#0C3226]"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+                <Link href="/contact" onClick={() => setMobileOpen(false)} className="mt-6 flex items-center justify-center gap-2 bg-[#0C3226] text-white py-4 rounded-full font-bold uppercase tracking-[0.06em] text-sm">
+                  Contact Us ↗
+                </Link>
                 <div className="grid grid-cols-2 gap-3 pt-4">
-                  <Link href="/employers" onClick={()=>setMobileOpen(false)} className="py-3 rounded-full border text-center font-bold text-sm">For Employers</Link>
-                  <Link href="/job-seekers" onClick={()=>setMobileOpen(false)} className="py-3 rounded-full border text-center font-bold text-sm">For Job Seekers</Link>
+                  <Link href="/employers" onClick={() => setMobileOpen(false)} className="py-3 rounded-full border text-center font-bold text-sm">For Employers</Link>
+                  <Link href="/job-seekers" onClick={() => setMobileOpen(false)} className="py-3 rounded-full border text-center font-bold text-sm">For Job Seekers</Link>
                 </div>
               </div>
             </motion.div>
