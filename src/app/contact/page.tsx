@@ -1,4 +1,5 @@
 import { industries } from "@/lib/data";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata = { title: "Contact" };
 
@@ -34,45 +35,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <form action="/thank-you" className="rounded-[24px] bg-white text-[#0C3226] p-7 lg:p-8 space-y-4 luxury-shadow">
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-bold tracking-[0.08em] uppercase text-[#0C3226]/60">Full name *</label>
-                  <input required placeholder="Jane Doe" className="mt-1 w-full h-11 rounded-full border border-black/10 px-4 outline-none focus:border-[#0C3226] text-sm" />
-                </div>
-                <div>
-                  <label className="text-xs font-bold tracking-[0.08em] uppercase text-[#0C3226]/60">Work email *</label>
-                  <input required type="email" placeholder="jane@company.com" className="mt-1 w-full h-11 rounded-full border border-black/10 px-4 outline-none focus:border-[#0C3226] text-sm" />
-                </div>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-bold tracking-[0.08em] uppercase text-[#0C3226]/60">Company</label>
-                  <input placeholder="Acme Holdings" className="mt-1 w-full h-11 rounded-full border border-black/10 px-4 outline-none focus:border-[#0C3226] text-sm" />
-                </div>
-                <div>
-                  <label className="text-xs font-bold tracking-[0.08em] uppercase text-[#0C3226]/60">Role</label>
-                  <input placeholder="CEO, CHRO..." className="mt-1 w-full h-11 rounded-full border border-black/10 px-4 outline-none focus:border-[#0C3226] text-sm" />
-                </div>
-              </div>
-              <div>
-                <label className="text-xs font-bold tracking-[0.08em] uppercase text-[#0C3226]/60">How can we help?</label>
-                <select className="mt-1 w-full h-11 rounded-full border border-black/10 px-4 outline-none focus:border-[#0C3226] text-sm bg-white">
-                  <option>Select topic</option>
-                  <option>HR & Talent</option>
-                  <option>Strategy & Advisory</option>
-                  <option>Digital & AI</option>
-                  <option>Operations</option>
-                  <option>Governance & Risk</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-xs font-bold tracking-[0.08em] uppercase text-[#0C3226]/60">Message</label>
-                <textarea rows={4} placeholder="Tell us about your ambition and constraints..." className="mt-1 w-full rounded-2xl border border-black/10 p-4 outline-none focus:border-[#0C3226] text-sm" />
-              </div>
-              <button type="submit" className="w-full h-12 rounded-full bg-[#0C3226] text-white font-bold text-sm tracking-[0.06em] uppercase hover:bg-[#143D30] transition">Send message ↗</button>
-              <div className="text-[11px] text-center text-[#0C3226]/50">By submitting, you agree to our Privacy Policy. We’ll be in touch within 3 hours.</div>
-            </form>
+            <ContactForm />
           </div>
         </div>
       </section>

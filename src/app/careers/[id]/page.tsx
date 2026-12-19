@@ -20,7 +20,7 @@ export default async function JobDetail({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="bg-[#FDFCF8]">
-      <section className="mx-auto max-w-[1120px] px-5 lg:px-8 pt-10 pb-8">
+      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pt-10 pb-8">
         <Link href="/careers" className="text-xs font-bold tracking-[0.14em] uppercase text-[#0C3226]/60 hover:text-[#0C3226]">
           ← All positions
         </Link>
@@ -43,8 +43,8 @@ export default async function JobDetail({ params }: { params: Promise<{ id: stri
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1120px] px-5 lg:px-8 pb-16 grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-6 space-y-8">
+      <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pb-16 grid lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-5 space-y-8">
           <div className="rounded-[20px] bg-white border border-black/5 p-7">
             <h2 className="font-serif text-xl font-bold text-[#0C3226]">The role</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[#0C3226]/70 list-disc list-inside">
@@ -82,7 +82,7 @@ export default async function JobDetail({ params }: { params: Promise<{ id: stri
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           <JobApplicationForm jobId={job.id} jobTitle={job.title} />
         </div>
       </section>

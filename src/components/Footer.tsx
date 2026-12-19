@@ -1,8 +1,13 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { services } from "@/lib/data";
 import NewsletterForm from "@/components/NewsletterForm";
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <footer className="bg-[#08231A] text-white relative overflow-hidden">
       {/* Decorative top line */}

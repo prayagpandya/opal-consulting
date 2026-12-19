@@ -9,6 +9,7 @@ export async function POST(req: Request) {
     const submission = await ContactSubmission.create({
       name: body.name,
       email: body.email,
+      phone: body.phone || "",
       company: body.company || "",
       role: body.role || "",
       topic: body.topic || "",

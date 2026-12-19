@@ -20,6 +20,7 @@ const ContactSubmissionSchema = new Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true },
+    phone: { type: String, default: "" },
     company: { type: String, default: "" },
     role: { type: String, default: "" },
     topic: { type: String, default: "" },
@@ -34,6 +35,7 @@ const JobApplicationSchema = new Schema(
     jobTitle: { type: String, required: true },
     name: { type: String, required: true },
     email: { type: String, required: true },
+    phone: { type: String, default: "" },
     phone: { type: String, required: true },
     highestQualification: { type: String, required: true },
     totalExperience: { type: String, required: true },
@@ -44,6 +46,7 @@ const JobApplicationSchema = new Schema(
     noticePeriod: { type: String, required: true },
     reasonOfChange: { type: String, required: true },
     cvFileName: { type: String, default: "" },
+    cvData: { type: String, default: "" },
   },
   { timestamps: true }
 );
@@ -58,6 +61,10 @@ const NewsletterSubscriberSchema = new Schema(
 export const Insight = models.Insight || model("Insight", InsightSchema);
 export const ContactSubmission =
   models.ContactSubmission || model("ContactSubmission", ContactSubmissionSchema);
+if (models.JobApplication && !models.JobApplication.schema.path("cvData")) {
+  delete models.JobApplication;
+}
+
 export const JobApplication =
   models.JobApplication || model("JobApplication", JobApplicationSchema);
 export const NewsletterSubscriber =

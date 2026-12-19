@@ -21,10 +21,14 @@ export async function POST(req: Request) {
       noticePeriod: body.noticePeriod,
       reasonOfChange: body.reasonOfChange,
       cvFileName: body.cvFileName || "",
+      cvData: body.cvData || "",
     });
     return NextResponse.json({ ok: true, id: application._id }, { status: 201 });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Job application error:", error);
-    return NextResponse.json({ ok: false, error: "Failed to save job application" }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: error?.message || "Failed to save job application" },
+      { status: 500 }
+    );
   }
 }
