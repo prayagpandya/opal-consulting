@@ -35,7 +35,6 @@ const JobApplicationSchema = new Schema(
     jobTitle: { type: String, required: true },
     name: { type: String, required: true },
     email: { type: String, required: true },
-    phone: { type: String, default: "" },
     phone: { type: String, required: true },
     highestQualification: { type: String, required: true },
     totalExperience: { type: String, required: true },
