@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services } from "@/lib/data";
+import NewsletterForm from "@/components/NewsletterForm";
 
 export default function Footer() {
   return (
@@ -15,9 +16,8 @@ export default function Footer() {
             <div className="text-[11px] tracking-[0.18em] uppercase font-bold text-white/50">The Asjorax Letter</div>
             <h3 className="mt-2 font-serif text-[28px] lg:text-[32px] leading-none">Board-level insight,<br />monthly.</h3>
           </div>
-          <div className="lg:col-span-7 flex flex-col sm:flex-row gap-3">
-            <input placeholder="Work email" className="flex-1 h-[52px] rounded-full bg-white/10 border border-white/10 px-6 placeholder:text-white/40 outline-none focus:border-white/30 focus:bg-white/15 transition backdrop-blur" />
-            <button className="h-[52px] px-8 rounded-full bg-white text-[#08231A] font-bold text-sm tracking-[0.06em] uppercase hover:bg-white/90 transition">Subscribe ↗</button>
+          <div className="lg:col-span-7">
+            <NewsletterForm />
           </div>
           <div className="lg:col-span-12 text-[11px] text-white/40 -mt-4">No spam. Unsubscribe anytime. Privacy-first.</div>
         </div>
