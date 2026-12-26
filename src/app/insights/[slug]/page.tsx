@@ -88,7 +88,7 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
           </div>
           <button className="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-white text-[#0C3226] font-bold text-sm">Share ↗</button>
         </div>
-      </article>
+      </div>
 
       <section className="mx-auto max-w-[1440px] px-5 lg:px-8 xl:px-12 pb-14">
         <div className="flex items-center justify-between">
