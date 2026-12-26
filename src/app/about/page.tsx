@@ -38,7 +38,7 @@ export default function AboutPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="lg:col-span-5">
             <div className="rounded-[28px] overflow-hidden luxury-shadow-dark bg-white hover:scale-[1.02] transition duration-500">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&auto=format&fit=crop&q=60" alt="Opal office" className="w-full h-[420px] object-cover" />
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&auto=format&fit=crop&q=60" alt="Asjorax Consulting office" className="w-full h-[420px] object-cover" />
               <div className="p-6">
                 <div className="font-serif text-xl leading-tight text-[#0C3226]">“We don't just deliver reports — we roll up our sleeves and work alongside you until the job is done.”</div>
                 <div className="text-xs tracking-[0.08em] uppercase font-bold text-[#0C3226]/50 mt-2">— Asjad Alam, Founder</div>
@@ -81,7 +81,7 @@ export default function AboutPage() {
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="rounded-[24px] bg-[#F6F3EE] p-8 border border-black/5">
-            <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Why Clients Choose Opal</motion.div>
+            <motion.div variants={fadeUp} className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#0C3226]/40">Why Clients Choose Asjorax Consulting</motion.div>
             <div className="mt-6 grid sm:grid-cols-2 gap-6">
               {[
                 ["Senior-led delivery", "Every engagement is led by a senior consultant. You get our best thinking from day one."],

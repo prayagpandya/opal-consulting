@@ -1,19 +1,51 @@
 import Link from "next/link";
-import { insights } from "@/lib/data";
+import { insights as fallbackInsights } from "@/lib/data";
 import { notFound } from "next/navigation";
+import { connectDB } from "@/db";
+import { Insight } from "@/db/models";
 
-export async function generateStaticParams() { return insights.map(i=>({ slug: i.slug })); }
+export const dynamic = "force-dynamic";
+
+async function getInsightBySlug(slug: string) {
+  try {
+    await connectDB();
+    const doc: any = await Insight.findOne({ slug }).lean();
+    if (doc) {
+      return {
+        slug: doc.slug,
+        title: doc.title,
+        category: doc.category,
+        read: doc.readTime || "4 min",
+        date: doc.date,
+        author: doc.author || "Asjad Alam",
+        excerpt: doc.excerpt,
+        content: doc.content,
+        image: doc.image,
+      };
+    }
+  } catch {}
+  return fallbackInsights.find((x) => x.slug === slug) || null;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = insights.find(x=>x.slug===slug);
+  const p = await getInsightBySlug(slug);
   return { title: p?.title || "Insight" };
 }
 
 export default async function InsightDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = insights.find(x=>x.slug===slug);
+  const post: any = await getInsightBySlug(slug);
   if (!post) notFound();
-  const related = insights.filter(x=>x.slug!==slug).slice(0,3);
+
+  let related: any[] = fallbackInsights.filter((x) => x.slug !== slug).slice(0, 3);
+  try {
+    await connectDB();
+    const docs: any[] = await Insight.find({ slug: { $ne: slug } }).sort({ createdAt: -1 }).limit(3).lean();
+    if (docs.length > 0) {
+      related = docs.map((d) => ({ ...d, read: d.readTime || "4 min" }));
+    }
+  } catch {}
   return (
     <div className="bg-[#FDFCF8]">
       <section className="mx-auto max-w-[960px] px-5 lg:px-8 pt-10 pb-8">
@@ -23,21 +55,21 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
           <span>{post.date}</span><span>•</span><span>{post.read}</span><span>•</span><span>By {post.author}</span>
         </div>
         <h1 className="mt-4 font-serif text-[36px] lg:text-[48px] leading-[0.9] text-[#0C3226]">{post.title}</h1>
-        <p className="mt-4 text-[18px] leading-7 text-[#0C3226]/70">{post.excerpt} This piece distills field work across 40+ transformations into practical moves you can run next week.</p>
+        <p className="mt-4 text-[18px] leading-7 text-[#0C3226]/70">{post.excerpt}</p>
         <div className="mt-8 rounded-[24px] overflow-hidden luxury-shadow">
           <img src={post.image} alt={post.title} className="w-full h-[420px] object-cover" />
         </div>
       </section>
 
       <article className="mx-auto max-w-[720px] px-5 lg:px-8 pb-12">
-        <div className="prose prose-neutral max-w-none prose-headings:font-serif prose-headings:font-bold prose-a:text-[#0C3226] prose-a:underline">
-          <p className="lead text-[17px] leading-7 text-[#0C3226]/70">The best leaders we serve share a superpower: they turn ambiguity into momentum. Not by having all the answers, but by building systems that surface the right questions — quickly, safely, and repeatedly.</p>
-          <h2>01 — The Myth of the Heroic Plan</h2>
-          <p>Annual planning cycles assume stability. Our world offers the opposite. In our work with 500+ enterprises, the firms that thrive replace monolithic plans with rolling, outcome-based rhythms — quarterly bets, weekly telemetry, and monthly learning reviews.</p>
-          <blockquote className="border-l-4 border-[#0C3226] pl-6 italic">Strategy is not a document. It’s the cadence of consistent choices.</blockquote>
-          <h2>02 — Three Levers That Actually Move the Needle</h2>
-          <ul>
-            <li><strong>Talent density over headcount</strong> — skills marketplaces, internal mobility, and rigorous bars.</li>
+        <div className="space-y-5 text-[16px] leading-8 text-[#0C3226]/80">
+          {post.content
+            ? post.content.split(/\n\s*\n/).map((para: string, idx: number) => (
+                <p key={idx}>{para}</p>
+              ))
+            : null}
+        </div>
+      </article>
             <li><strong>Process flow over functional silos</strong> — value streams, andons, and frontline kaizen.</li>
             <li><strong>Data as product</strong> — trusted, governed, and owned close to the decision.</li>
           </ul>

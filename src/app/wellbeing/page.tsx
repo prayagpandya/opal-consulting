@@ -58,7 +58,7 @@ export default function WellbeingPage() {
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="rounded-[28px] overflow-hidden bg-white border border-black/5 grid lg:grid-cols-2 shadow-sm hover:shadow-lg transition duration-500">
           <motion.div variants={fadeUp} className="p-8 lg:p-10 flex flex-col justify-center">
             <h3 className="font-serif text-[28px] leading-none text-[#0C3226]">Building Future Leaders</h3>
-            <p className="mt-3 text-sm leading-6 text-[#0C3226]/60">At Opal Management & Consultancy, we believe leadership is developed through continuous learning, responsibility, and experience. We encourage employees to take initiative, embrace innovation, solve complex challenges, and contribute to organizational growth.</p>
+            <p className="mt-3 text-sm leading-6 text-[#0C3226]/60">At Asjorax Consulting Management & Consultancy, we believe leadership is developed through continuous learning, responsibility, and experience. We encourage employees to take initiative, embrace innovation, solve complex challenges, and contribute to organizational growth.</p>
             <div className="mt-6">
               <Link href="/careers" className="inline-flex items-center gap-2 bg-[#0C3226] text-white px-6 py-3 rounded-full font-bold text-sm tracking-[0.06em] uppercase hover:bg-[#143D30] transition shadow-md">Grow with us ↗</Link>
             </div>

@@ -53,7 +53,7 @@ export default function CareersPage() {
 
         <div className="mt-12 grid lg:grid-cols-3 gap-5">
           {[
-            { t: "Life at Opal", d: "Studios, rituals, and recharge. Meeting-free Fridays, flexible hybrid, and ergonomic ateliers.", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=60" },
+            { t: "Life at Asjorax Consulting", d: "Studios, rituals, and recharge. Meeting-free Fridays, flexible hybrid, and ergonomic ateliers.", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=60" },
             { t: "Benefits", d: "Profit share for all, comprehensive cover, tuition support, and growth sprints.", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=60" },
             { t: "Application Tips", d: "Show craft. Share impact with metrics. Let your curiosity shine.", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&auto=format&fit=crop&q=60" },
           ].map(card=>(
