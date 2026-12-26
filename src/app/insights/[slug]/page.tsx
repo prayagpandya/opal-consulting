@@ -70,19 +70,9 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
             : null}
         </div>
       </article>
-            <li><strong>Process flow over functional silos</strong> — value streams, andons, and frontline kaizen.</li>
-            <li><strong>Data as product</strong> — trusted, governed, and owned close to the decision.</li>
-          </ul>
-          <h2>03 — What to Do Next Monday</h2>
-          <ol>
-            <li>Pick one value stream. Map its friction with the people who live it.</li>
-            <li>Run a 2-week AI sprint — not to automate, but to illuminate.</li>
-            <li>Hold a talent council. Move one high-potential to a stretch role before they ask.</li>
-          </ol>
-          <p>Tangible progress beats polished decks. Start small. Instrument. Sustain.</p>
-        </div>
 
-        <div className="mt-10 flex flex-wrap gap-2">
+      <div className="mx-auto max-w-[720px] px-5 lg:px-8 pb-12">
+        <div className="mt-4 flex flex-wrap gap-2">
           {["Leadership","Transformation","GCC","Future of Work"].map(t=>(
             <span key={t} className="px-3 py-1.5 rounded-full bg-white border border-black/10 text-xs font-bold">#{t}</span>
           ))}
